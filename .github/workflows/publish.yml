@@ -17,13 +17,18 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '6.x'
+          dotnet-version: |
+            6.0.x
+            8.0.x
 
       - name: Restore
-        run: dotnet restore NvAPIWrapper/NvAPIWrapper.csproj
+        run: dotnet restore NvAPIWrapper.Net.sln
 
       - name: Build
-        run: dotnet build NvAPIWrapper/NvAPIWrapper.csproj -c Release --no-restore
+        run: dotnet build NvAPIWrapper.Net.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet test NvAPIWrapper.Tests/NvAPIWrapper.Tests.csproj -c Release --no-build --verbosity normal
 
       - name: Pack
         run: dotnet pack NvAPIWrapper/NvAPIWrapper.csproj -c Release -o ./nupkg --no-restore --no-build

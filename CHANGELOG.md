@@ -2,6 +2,32 @@
 
 All notable changes to this fork are documented in this file.
 
+## [Unreleased]
+
+### Added
+- Driver-first GPU power telemetry: optional NVML watt readings matched by PCI
+  identity, independent power limits, diagnostics, and `GPUPowerValue` provenance.
+- `GPUPowerTelemetryOptions` for NVML enablement, explicit board/GPU references,
+  and opt-in model-level TDP estimates (`AllowReferenceDatabaseEstimates` is off
+  by default).
+- Unit tests for power telemetry, NVML matching, and realtime monitor sample
+  history. The suite currently has 219 tests.
+
+### Changed
+- Power snapshots and `TryGetBoardPowerUsageInWatts` prefer direct driver watts
+  and leave unavailable fields empty instead of assuming a default limit.
+- Realtime monitor statistics skip unavailable power samples.
+- GPU power spec matching and validation hardened for laptop and data-center names.
+
+### Notes
+- Published NuGet package remains `9.0.4` until the next tagged release.
+- No breaking changes to the library API surface.
+
+### Packaging
+- Package ID: `Varun.NvAPIWrapper.Net`
+- Current package version: `9.0.4`
+- Current library target framework: `net6.0`
+
 ## [9.0.4] - 2026-09-09
 
 ### Fixed

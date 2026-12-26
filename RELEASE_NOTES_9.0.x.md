@@ -7,6 +7,16 @@ overlapping per-pass summaries (`CHANGES_SUMMARY.md`, `COMPLETION_SUMMARY.md`,
 [CHANGELOG.md](CHANGELOG.md); for usage see [QUICK_REFERENCE.md](QUICK_REFERENCE.md);
 for the technical roadmap see [GPU_SUPPORT_UPGRADE_GUIDE.md](GPU_SUPPORT_UPGRADE_GUIDE.md).
 
+## Unreleased on master
+
+These changes are in the repository and are not yet in the published `9.0.4` NuGet package.
+
+- Driver-first GPU power telemetry using optional NVML readings matched by PCI identity.
+- `GPUPowerValue` provenance (`NVML`, `UserProvided`, `ReferenceDatabase`, `Unavailable`).
+- Estimation fallbacks are opt-in through `GPUPowerTelemetryOptions`.
+- Realtime monitor skips unavailable power samples.
+- Test suite expanded to 219 tests covering telemetry, NVML matching, and monitor history.
+
 ## 9.0.4 — 2026-09-09
 
 - Test project retargeted `net6.0` → `net8.0`; 151 tests passing, zero warnings.
@@ -61,6 +71,10 @@ bool hasNVLink = GPUFamilyClassifier.SupportsNVLink(family);
 double? tdp = GPUPowerSpecDatabase.GetDefaultTDP(gpu.FullName);
 ```
 
+`GetDefaultTDP` remains a model-level reference lookup. Power snapshots do not
+use that database unless `GPUPowerTelemetryOptions.AllowReferenceDatabaseEstimates`
+is enabled.
+
 ### Known limitations
 
 - Architecture detection relies on NVAPI `GetShortName()` — update NVIDIA drivers
@@ -70,9 +84,11 @@ double? tdp = GPUPowerSpecDatabase.GetDefaultTDP(gpu.FullName);
 
 ### Deployment
 
-1. `dotnet build -c Release`, `dotnet test`, `dotnet pack -c Release`
-2. Push `Varun.NvAPIWrapper.Net.*.nupkg` to NuGet (CI does this on `v*` tags)
-3. Create the GitHub release from [CHANGELOG.md](CHANGELOG.md)
+1. `dotnet build NvAPIWrapper.Net.sln -c Release`
+2. `dotnet test NvAPIWrapper.Tests\NvAPIWrapper.Tests.csproj -c Release`
+3. `dotnet pack NvAPIWrapper\NvAPIWrapper.csproj -c Release -p:SignAssembly=false`
+4. Push `Varun.NvAPIWrapper.Net.*.nupkg` to NuGet (CI does this on `v*` tags)
+5. Create the GitHub release from [CHANGELOG.md](CHANGELOG.md)
 
 ### Still open (future phases)
 
