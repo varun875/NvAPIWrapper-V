@@ -1,7 +1,7 @@
-# NvAPIWrapper-V Quick Reference (9.0.4 / net6.0)
+# NvAPIWrapper-V Quick Reference (9.0.4 / net8.0)
 
 ## ✅ Build Status: SUCCESSFUL
-- **net6.0**: ✅ Builds successfully
+- **net8.0**: ✅ Builds successfully
 
 ## 🎯 What Was Updated
 
