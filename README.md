@@ -7,12 +7,13 @@ Fork of [falahati/NvAPIWrapper](https://github.com/falahati/NvAPIWrapper) with s
 
 - Repository: `https://github.com/varun875/NvAPIWrapper-V`
 - Package ID: `Varun.NvAPIWrapper.Net`
-- Current package version in this repo: `9.0.4`
+- Published NuGet version: `9.0.4`
+- Package version in this repo: `9.0.4`
 - Published NuGet `9.0.4` targets `net6.0`
 - Library target framework in this repo: `net8.0`
 - Library language version: C# `9.0`
 
-The `net8.0` retarget is unreleased. The next tagged package will require .NET 8 or later.
+`master` also contains unreleased driver-first GPU power telemetry and the `net8.0` retarget. That work is documented below and is not in the published `9.0.4` package. The next tagged package will require .NET 8 or later.
 
 ## What Changed In This Fork
 
@@ -52,6 +53,7 @@ New `Try*` wrappers were added so unsupported drivers/GPUs do not throw in commo
 - Added `PhysicalGPU.IsNVLinkSupported`
 - Added power telemetry snapshot support:
   - `PhysicalGPU.TryGetPowerTelemetrySnapshot(out GPUPowerTelemetrySnapshot?)`
+  - `PhysicalGPU.TryGetPowerTelemetrySnapshot(GPUPowerTelemetryOptions, out GPUPowerTelemetrySnapshot?)`
   - `PhysicalGPU.TryGetEstimatedBoardPowerUsageInWatts(...)`
   - `PhysicalGPU.TryGetEstimatedGPUPowerUsageInWatts(...)`
 - Added safe thermal/usage helpers:
@@ -61,6 +63,7 @@ New `Try*` wrappers were added so unsupported drivers/GPUs do not throw in commo
   - `GPUUsageInformation.TryGetDynamicPerformanceStatesEnabled(...)`
   - `GPUPowerTopologyInformation.TryGetPowerTopologyEntries(...)`
   - `GPUPowerTopologyInformation.TryGetPowerUsageInPercent(...)`
+  - `GPUPowerTopologyInformation.TryGetBoardPowerUsageInWatts(...)`
   - `GPUPowerTopologyInformation.TryGetEstimatedPowerUsageInWatts(...)`
 
 ### 4. Updated enum coverage for modern GPU reporting
@@ -70,6 +73,7 @@ New `Try*` wrappers were added so unsupported drivers/GPUs do not throw in commo
 - System: `Workstation`, `DataCenter`, `Hyperscale`, `Edge`
 - Public clock domains: `BaseClock`, `VideoEncode`, `Tensor`, `Display`
 - Voltage domains: `PCIeCore`, `SOCCore`, `Memory`
+- Cooler types: `AIOLiquid`, `Passive`, `Immersion`
 
 ### 5. Packaging metadata modernized for NuGet
 
@@ -101,30 +105,52 @@ foreach (var gpu in PhysicalGPU.GetPhysicalGPUs())
     // Power telemetry snapshot (when available)
     if (gpu.TryGetPowerTelemetrySnapshot(out var snapshot) && snapshot != null)
     {
-        Console.WriteLine($"GPU power %: {snapshot.GPUPowerUsageInPercent}");
+        Console.WriteLine($"Board power: {snapshot.BoardPower}");
         Console.WriteLine($"Board power %: {snapshot.BoardPowerUsageInPercent}");
+        Console.WriteLine($"GPU power %: {snapshot.GPUPowerUsageInPercent}");
     }
 }
 
 NVIDIA.Unload();
 ```
 
-## Power In Watts (Important Note)
+## Power In Watts
 
-NVAPI commonly reports power telemetry as percentages. The new watt helpers estimate watts by multiplying:
+Power snapshots prefer direct NVML watt readings for the matched physical GPU. Each watt value carries provenance through `GPUPowerValue`:
+
+- `Source` is `NVML`, `UserProvided`, `ReferenceDatabase`, or `Unavailable`
+- `IsEstimated` is true when watts were derived from an NVAPI percentage and a reference limit
+
+Estimation is opt-in. By default, model-level TDP database values are not used. To estimate when NVML is unavailable, pass `GPUPowerTelemetryOptions`:
+
+```csharp
+var options = new GPUPowerTelemetryOptions(
+    boardPowerReferenceInWatts: 450,
+    allowReferenceDatabaseEstimates: false);
+
+if (gpu.TryGetPowerTelemetrySnapshot(options, out var snapshot) && snapshot != null)
+{
+    Console.WriteLine(snapshot.BoardPower);
+}
+```
+
+NVAPI still reports many power fields as percentages. The older helpers `TryGetEstimatedBoardPowerUsageInWatts` and `TryGetEstimatedGPUPowerUsageInWatts` convert a caller-supplied limit with:
 
 `powerPercent * providedPowerLimitWatts / 100`
 
-So these values are estimates and depend on the limit you provide (for example board TGP/TDP).
+Those helpers remain estimates. Inspect `BoardPower.IsEstimated` and `BoardPower.Source` before presenting a snapshot watt reading as a measurement.
 
-## Build And Pack
+NVML reports GPU power and associated circuitry. It is not whole-system power, and the driver may average the sample.
+
+## Build And Test
 
 ```powershell
-dotnet build NvAPIWrapper\NvAPIWrapper.csproj -c Release -p:SignAssembly=false
+dotnet build NvAPIWrapper.Net.sln -c Release
+dotnet test NvAPIWrapper.Tests\NvAPIWrapper.Tests.csproj -c Release
 dotnet pack NvAPIWrapper\NvAPIWrapper.csproj -c Release -p:SignAssembly=false
 ```
 
-Artifacts are generated in `Release\`.
+Library artifacts are generated in `Release\`. All projects in this repo target `net8.0`.
 
 ## API Surface
 
