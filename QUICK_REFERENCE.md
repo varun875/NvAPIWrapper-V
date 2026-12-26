@@ -1,7 +1,9 @@
-# NvAPIWrapper-V Quick Reference (9.0.4 / net6.0)
+# NvAPIWrapper-V Quick Reference (9.0.4 / net8.0)
 
 ## ✅ Build Status: SUCCESSFUL
-- **net6.0**: ✅ Builds successfully
+- Repo library target: **net8.0**
+- Published NuGet `9.0.4`: **net6.0**
+- The `net8.0` retarget is unreleased until the next tagged package
 
 ## 🎯 What Was Updated
 

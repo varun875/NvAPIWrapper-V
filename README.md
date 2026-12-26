@@ -8,8 +8,11 @@ Fork of [falahati/NvAPIWrapper](https://github.com/falahati/NvAPIWrapper) with s
 - Repository: `https://github.com/varun875/NvAPIWrapper-V`
 - Package ID: `Varun.NvAPIWrapper.Net`
 - Current package version in this repo: `9.0.4`
-- Library target framework: `net6.0`
+- Published NuGet `9.0.4` targets `net6.0`
+- Library target framework in this repo: `net8.0`
 - Library language version: C# `9.0`
+
+The `net8.0` retarget is unreleased. The next tagged package will require .NET 8 or later.
 
 ## What Changed In This Fork
 

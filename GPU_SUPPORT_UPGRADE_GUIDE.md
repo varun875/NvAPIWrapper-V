@@ -343,6 +343,6 @@ None if done carefully. These are additive enumerations.
 
 ## Dependencies to Update
 
-- Visual Studio: Minimum 2019 (current uses 2017)
-- .NET target: net6.0 (current maintained target)
+- Visual Studio: 2022 17.8 or later, if you build with the IDE. The .NET 8 SDK is enough for `dotnet` CLI builds.
+- .NET target: net8.0 (current maintained target)
 - NVAPI SDK: Download latest from NVIDIA developer portal
