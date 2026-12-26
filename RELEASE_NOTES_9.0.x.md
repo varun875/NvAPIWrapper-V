@@ -7,7 +7,7 @@ overlapping per-pass summaries (`CHANGES_SUMMARY.md`, `COMPLETION_SUMMARY.md`,
 [CHANGELOG.md](CHANGELOG.md); for usage see [QUICK_REFERENCE.md](QUICK_REFERENCE.md);
 for the technical roadmap see [GPU_SUPPORT_UPGRADE_GUIDE.md](GPU_SUPPORT_UPGRADE_GUIDE.md).
 
-## Unreleased on master
+## Unreleased
 
 These changes are in the repository and are not yet in the published `9.0.4` NuGet package.
 
@@ -16,6 +16,10 @@ These changes are in the repository and are not yet in the published `9.0.4` NuG
 - Estimation fallbacks are opt-in through `GPUPowerTelemetryOptions`.
 - Realtime monitor skips unavailable power samples.
 - Test suite expanded to 219 tests covering telemetry, NVML matching, and monitor history.
+- Library, sample, and code generator retargeted from `net6.0` to `net8.0`.
+- Tests and the realtime monitor were already on `net8.0`.
+- Library language version remains C# `9.0`.
+- The next tagged package will require .NET 8 or later.
 
 ## 9.0.4 — 2026-09-09
 

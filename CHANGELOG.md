@@ -18,15 +18,20 @@ All notable changes to this fork are documented in this file.
   and leave unavailable fields empty instead of assuming a default limit.
 - Realtime monitor statistics skip unavailable power samples.
 - GPU power spec matching and validation hardened for laptop and data-center names.
+- Retargeted the library, sample, and code generator from `net6.0` to `net8.0`.
+  Tests and the realtime monitor were already on `net8.0`.
+- Publish workflow now installs the .NET 8 SDK.
 
 ### Notes
+- Library language version remains C# `9.0`.
 - Published NuGet package remains `9.0.4` until the next tagged release.
+- Consumers of the next package will need .NET 8 or later.
 - No breaking changes to the library API surface.
 
 ### Packaging
 - Package ID: `Varun.NvAPIWrapper.Net`
 - Current package version: `9.0.4`
-- Current library target framework: `net6.0`
+- Current library target framework: `net8.0`
 
 ## [9.0.4] - 2026-09-09
 

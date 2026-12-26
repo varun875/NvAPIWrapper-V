@@ -1,10 +1,11 @@
-# NvAPIWrapper-V Quick Reference (9.0.4 / net6.0)
+# NvAPIWrapper-V Quick Reference (9.0.4 / net8.0)
 
 ## Build Status
-- Library (`net6.0`): builds successfully
-- Tests (`net8.0`): 219 tests in `NvAPIWrapper.Tests`
-- Published NuGet version: `9.0.4`
+- Repo library target: **net8.0**
+- Tests: 219 tests in `NvAPIWrapper.Tests`
+- Published NuGet `9.0.4`: **net6.0**
 - `master` also includes unreleased driver-first power telemetry
+- The `net8.0` retarget is unreleased until the next tagged package
 
 ## What Was Updated
 

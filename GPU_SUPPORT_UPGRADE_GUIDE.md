@@ -119,9 +119,9 @@ None if remaining work stays additive. Power telemetry kept the existing snapsho
    }
    ```
 
-3. **Retarget the library off `net6.0`**
-   - `net6.0` is out of support
-   - Tests and the realtime monitor already target `net8.0`
+3. **Library retarget**
+   - The library, sample, and code generator now target `net8.0`
+   - Tests and the realtime monitor were already on `net8.0`
 
 ---
 
@@ -139,7 +139,7 @@ None if remaining work stays additive. Power telemetry kept the existing snapsho
 
 ## Dependencies to Update
 
-- Visual Studio: 2019 or later is sufficient for the current SDK-style projects
-- .NET target: library `net6.0`; tests and monitor `net8.0`
+- Visual Studio: 2022 17.8 or later, if you build with the IDE. The .NET 8 SDK is enough for `dotnet` CLI builds.
+- .NET target: net8.0 (current maintained target)
 - NVAPI SDK: Download a current package from the NVIDIA developer portal before a full header refresh
 - NVML: Provided by the installed NVIDIA driver on Windows

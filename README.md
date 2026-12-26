@@ -9,10 +9,11 @@ Fork of [falahati/NvAPIWrapper](https://github.com/falahati/NvAPIWrapper) with s
 - Package ID: `Varun.NvAPIWrapper.Net`
 - Published NuGet version: `9.0.4`
 - Package version in this repo: `9.0.4`
-- Library target framework: `net6.0`
+- Published NuGet `9.0.4` targets `net6.0`
+- Library target framework in this repo: `net8.0`
 - Library language version: C# `9.0`
 
-`master` also contains unreleased driver-first GPU power telemetry. That work is documented below and is not in the published `9.0.4` package until the next release.
+`master` also contains unreleased driver-first GPU power telemetry and the `net8.0` retarget. That work is documented below and is not in the published `9.0.4` package. The next tagged package will require .NET 8 or later.
 
 ## What Changed In This Fork
 
@@ -149,7 +150,7 @@ dotnet test NvAPIWrapper.Tests\NvAPIWrapper.Tests.csproj -c Release
 dotnet pack NvAPIWrapper\NvAPIWrapper.csproj -c Release -p:SignAssembly=false
 ```
 
-Library artifacts are generated in `Release\`. The test project targets `net8.0`.
+Library artifacts are generated in `Release\`. All projects in this repo target `net8.0`.
 
 ## API Surface
 
